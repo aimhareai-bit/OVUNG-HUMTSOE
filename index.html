@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVUNG HUMTSOE | Bridal Couture</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fbfaf8;
+  --pink: #eadbd7;
+  --text: #302b29;
+  --muted: #887e79;
+  --line: #eae5e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero {
+  padding: 110px 20px;
+  text-align: center;
+  background: #f3eeeb;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 7vw, 83px);
+  font-weight: 400;
+  margin: 25px 0 15px;
+}
+
+.hero p {
+  color: #716762;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 16px 35px;
+  background: #413633;
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.section {
+  padding: 90px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.gallery {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.slide {
+  display: none;
+  text-align: center;
+}
+
+.slide.active {
+  display: block;
+}
+
+.photo-placeholder {
+  height: 570px;
+  max-width: 510px;
+  margin: auto;
+  background: #eee8e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  color: #93847d;
+}
+
+.photo-placeholder span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+}
+
+.photo-placeholder small {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  height: 570px;
+  object-fit: cover;
+  margin: auto;
+}
+
+.dress-info {
+  padding: 25px 10px;
+}
+
+.dress-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.dress-info p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 15px;
+}
+
+.slider-controls button {
+  border: 1px solid #cfc5bf;
+  background: transparent;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text);
+}
+
+.counter {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.about {
+  background: #f2eeeb;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.about h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.about p {
+  max-width: 600px;
+  margin: auto;
+  color: #716762;
+  line-height: 2.2;
+  font-size: 13px;
+}
+
+.contact {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.contact h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.contact a {
+  display: inline-block;
+  margin: 25px 8px 0;
+  padding: 15px 27px;
+  border: 1px solid #b9aaa2;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+footer {
+  padding: 35px 15px;
+  background: #37312e;
+  color: #e9dfd9;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+  header {
+    height: auto;
+    padding: 22px 5%;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .logo { font-size: 24px; }
+
+  nav {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a { font-size: 9px; }
+
+  .hero { padding: 85px 15px; }
+
+  .section { padding: 70px 5%; }
+
+  .section-heading h2,
+  .about h2,
+  .contact h2 { font-size: 40px; }
+
+  .photo-placeholder,
+  .slide img { height: 440px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">OVUNG HUMTSOE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="eyebrow">A Bridal Couture Collection</div>
+  <h1>Elegance in Every Detail.</h1>
+  <p>Discover the beauty of bridal couture.<br>
+  Created for moments that last forever.</p>
+  <a href="#collections">EXPLORE COLLECTION</a>
+</section>
+
+<section class="section" id="collections">
+  <div class="section-heading">
+    <p>THE COLLECTION</p>
+    <h2>Bridal Creations</h2>
+    <p>A COLLECTION OF TIMELESS BEAUTY</p>
+  </div>
+
+  <div class="gallery" id="gallery">
+
+    <div class="slide active">
+      <div class="photo-placeholder">
+        <span>Your Bridal Photograph</span>
+        <small>OH-BR-001</small>
+      </div>
+      <div class="dress-info">
+        <h3>Bridal Design 001</h3>
+        <p>DESIGN CODE: OH-BR-001</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="photo-placeholder">
+        <span>Your Bridal Photograph</span>
+        <small>OH-BR-002</small>
+      </div>
+      <div class="dress-info">
+        <h3>Bridal Design 002</h3>
+        <p>DESIGN CODE: OH-BR-002</p>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="photo-placeholder">
+        <span>Your Bridal Photograph</span>
+        <small>OH-BR-003</small>
+      </div>
+      <div class="dress-info">
+        <h3>Bridal Design 003</h3>
+        <p>DESIGN CODE: OH-BR-003</p>
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <button onclick="changeSlide(-1)" aria-label="Previous gown">‹</button>
+      <span class="counter" id="counter">01 / 03</span>
+      <button onclick="changeSlide(1)" aria-label="Next gown">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">Our Philosophy</div>
+  <h2>Beauty. Craft. Individuality.</h2>
+  <p>
+    Every bridal creation tells a story.
+    OVUNG HUMTSOE celebrates the beauty of
+    individuality through thoughtfully selected
+    bridal designs and timeless elegance.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">We Would Love To Hear From You</div>
+  <h2>Connect With Us</h2>
+  <p>For bridal enquiries and collection information,<br>
+  get in touch with us.</p>
+
+  <a href="mailto:">EMAIL US</a>
+  <a href="#" target="_blank">INSTAGRAM</a>
+</section>
+
+<footer>
+  OVUNG HUMTSOE · BRIDAL COUTURE
+  <p style="margin-top:12px">© 2026 OVUNG HUMTSOE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function changeSlide(direction) {
+  slides[currentSlide].classList.remove('active');
+
+  currentSlide = (currentSlide + direction + slides.length) % slides.length;
+
+  slides[currentSlide].classList.add('active');
+
+  document.getElementById('counter').textContent =
+    String(currentSlide + 1).padStart(2, '0') +
+    ' / ' + String(slides.length).padStart(2, '0');
+}
+
+let startX = 0;
+
+document.getElementById('gallery').addEventListener('touchstart', function(e) {
+  startX = e.changedTouches[0].screenX;
+});
+
+document.getElementById('gallery').addEventListener('touchend', function(e) {
+  let endX = e.changedTouches[0].screenX;
+  if (startX - endX > 50) changeSlide(1);
+  if (endX - startX > 50) changeSlide(-1);
+});
+</script>
+
+</body>
+</html>
